@@ -21,10 +21,9 @@ This won't work. Sometimes you might think "it's working" because you're able to
 Some reported, this might work if your ISP has "MaxCPE > 1" which basically means, they allow multiple MACs as CPE or sometimes also will provide more than one public IP.
 
 **We need to ensure, that the FRITZ!Box won't dial-up / gets a public IP:**
-<img width="3610" height="1460" alt="CleanShot 2026-02-18 at 13 04 35" src="https://github.com/user-attachments/assets/9f1ad316-3b5c-4344-8219-7104c83930c5" />
+<img width="1024" alt="CleanShot 2026-02-18 at 13 04 35" src="https://github.com/user-attachments/assets/9f1ad316-3b5c-4344-8219-7104c83930c5" />
 
 ## Setup
-
 * Vodafone Red Business Internet 300 Cable + static / fixed IP address and full dual stack (IPv4 + IPv6 /56 prefix)
   * **Internet only, no VoIP**
 * Vodafone owned / rented FRITZ!Box
@@ -37,7 +36,7 @@ I recommend [setting up TOTP authentication](https://fritz.com/en/apps/knowledge
 
 Export a config: System > Backup: This will export a file Einstellungen_FRITZ.Box_6670_Cable_284.08.03_11.02.26_1907**.export**
 Make sure you keep an unaltered copy of that file and pen the file in a text editor.
-<img width="3596" height="1632" alt="CleanShot 2026-02-18 at 13 04 52" src="https://github.com/user-attachments/assets/93177032-452c-4c85-a84d-68aed7202edb" />
+<img width="1024" alt="CleanShot 2026-02-18 at 13 04 52" src="https://github.com/user-attachments/assets/93177032-452c-4c85-a84d-68aed7202edb" />
 
 Export a config: System > Backup: This will export a file Einstellungen_FRITZ.Box_6670_Cable_284.08.03_11.02.26_1907**.export**
 Make sure you keep an unaltered copy of that file and pen the file in a text editor.
@@ -45,44 +44,44 @@ Make sure you keep an unaltered copy of that file and pen the file in a text edi
 ### We need to change three values
 * In the `webui` section:
   `lanbridges_gui_hidden` from `yes` to `no`
-  <img width="1092" height="794" alt="CleanShot 2026-02-18 at 13 06 01" src="https://github.com/user-attachments/assets/3cd78a45-0f3e-48b1-9a26-66a02ba5736c" />
+  <img width="1024" alt="CleanShot 2026-02-18 at 13 06 01" src="https://github.com/user-attachments/assets/3cd78a45-0f3e-48b1-9a26-66a02ba5736c" />
 
 * In the `ar7cfg` section (at the beginning, could be named differently:
   `erouter_enabled` from `yes` to `no`
-  <img width="1186" height="1534" alt="CleanShot 2026-02-18 at 13 06 19" src="https://github.com/user-attachments/assets/a58e5255-dc3c-4772-9df5-f577849d98bb" />
+  <img width="1024" alt="CleanShot 2026-02-18 at 13 06 19" src="https://github.com/user-attachments/assets/a58e5255-dc3c-4772-9df5-f577849d98bb" />
 
 * In the `dslifaces` section:
   * `enabled` from `yes` to `no`
   * for the name = "voip" change `enabled` from `yes` to `no`
-  <img width="3414" height="1704" alt="CleanShot 2026-02-18 at 13 06 37" src="https://github.com/user-attachments/assets/00356a33-cdb5-4c83-931c-29ec6f02de24" />
+  <img width="1024" alt="CleanShot 2026-02-18 at 13 06 37" src="https://github.com/user-attachments/assets/00356a33-cdb5-4c83-931c-29ec6f02de24" />
 
 
 ## Generate new checksum and upload / restore the config
 You can brick your box if you mess up the config file and don't generate a valid **checksum**!
 We need to generate a new checksum for the altered config file.
-<img width="1010" height="672" alt="CleanShot 2026-02-18 at 13 06 49" src="https://github.com/user-attachments/assets/75fd2a2a-51f9-49c8-a4ee-27a30c657886" />
+<img width="1024" alt="CleanShot 2026-02-18 at 13 06 49" src="https://github.com/user-attachments/assets/75fd2a2a-51f9-49c8-a4ee-27a30c657886" />
 
 Open this JavaScript tool [online version](http://www.mengelke.de/Projekte/FritzBox-JSTool) (by Michael Engelke) in your browser and open the \*.export file, click "calc" and then save as new config file:
-<img width="1470" height="736" alt="CleanShot 2026-02-18 at 13 07 15" src="https://github.com/user-attachments/assets/7f83ebae-dd4a-4434-a172-c7cfcb370068" />
+<img width="1024" alt="CleanShot 2026-02-18 at 13 07 15" src="https://github.com/user-attachments/assets/7f83ebae-dd4a-4434-a172-c7cfcb370068" />
 
 Offline version attached below: FritzBox-JSTool.html
 
 ### Restore the config
 **Restore** the new config file (make sure it's the one with the **correct checksum**!
 System > Backup > Restore & Reboot
-<img width="1538" height="858" alt="CleanShot 2026-02-18 at 13 07 28" src="https://github.com/user-attachments/assets/75f8cb32-e603-474c-a017-b729ae99d43d" />
+<img width="1024" alt="CleanShot 2026-02-18 at 13 07 28" src="https://github.com/user-attachments/assets/75f8cb32-e603-474c-a017-b729ae99d43d" />
 
 After a reboot connect to the web interface. The Internet connection **should be disconnected** now!
-<img width="1860" height="770" alt="CleanShot 2026-02-18 at 13 07 44" src="https://github.com/user-attachments/assets/a67e82c0-e6e9-4ae0-9651-539d8fc5130a" />
+<img width="1024" alt="CleanShot 2026-02-18 at 13 07 44" src="https://github.com/user-attachments/assets/a67e82c0-e6e9-4ae0-9651-539d8fc5130a" />
 
 ## Enable Bridge Mode
 Connect to the web interface via any LAN port (1-4) but the one you want to bridge (LAN5) and go to Internet > "Connection Type ?".\nYou should now see a new tab "Bridge Ports". Check LAN 5 and hit apply:
-<img width="1870" height="608" alt="CleanShot 2026-02-18 at 13 07 56" src="https://github.com/user-attachments/assets/640fc1e0-fbfc-4082-a7ea-bef7d319d99c" />
+<img width="1024" alt="CleanShot 2026-02-18 at 13 07 56" src="https://github.com/user-attachments/assets/640fc1e0-fbfc-4082-a7ea-bef7d319d99c" />
 
 ## Connect your 3rd party router
 * Connect LAN5 to the WAN port of your router with DHCP client running
 * For IPv6 you need to request a prefix using DHCPv6 client with prefix hint `::/56`
-<img width="2618" height="972" alt="CleanShot 2026-02-18 at 13 08 07" src="https://github.com/user-attachments/assets/89f7f10c-8f9a-442f-8561-40a701c2beb5" />
+<img width="1024" alt="CleanShot 2026-02-18 at 13 08 07" src="https://github.com/user-attachments/assets/89f7f10c-8f9a-442f-8561-40a701c2beb5" />
 
 ```mermaidjs
 flowchart LR
@@ -109,7 +108,7 @@ flowchart LR
     fb_lan5 --> mt_e1
     fb_lan1 --> mt_e2
 ```
-<img width="3598" height="2504" alt="CleanShot 2026-02-18 at 13 09 32" src="https://github.com/user-attachments/assets/964e48b9-e900-417c-b0e5-efd3fa11eac5" />
+<img width="1024" alt="CleanShot 2026-02-18 at 13 09 32" src="https://github.com/user-attachments/assets/964e48b9-e900-417c-b0e5-efd3fa11eac5" />
 
 **FritzBox-JSTool.html**
 ```
