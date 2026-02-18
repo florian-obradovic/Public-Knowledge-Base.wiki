@@ -1,4 +1,4 @@
-# Use Vodafone Homebox FRITZ!Box 6670 as a pure cable modem in bridge mode
+# Use a Vodafone Homebox FRITZ!Box 6670 as a pure cable modem in bridge mode
 <img width="1024" alt="CleanShot 2026-02-18 at 13 04 14" src="https://github.com/user-attachments/assets/492adecb-5f00-42be-8587-2b7091531bea" />
 
 **DISCLAIMER:**
