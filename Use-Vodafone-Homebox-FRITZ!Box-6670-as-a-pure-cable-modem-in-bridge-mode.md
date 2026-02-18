@@ -1,5 +1,5 @@
 # Use Vodafone Homebox FRITZ!Box 6670 as a pure cable modem in bridge mode
-<img width="3464" height="1286" alt="CleanShot 2026-02-18 at 13 04 14" src="https://github.com/user-attachments/assets/492adecb-5f00-42be-8587-2b7091531bea" />
+<img width="1024" alt="CleanShot 2026-02-18 at 13 04 14" src="https://github.com/user-attachments/assets/492adecb-5f00-42be-8587-2b7091531bea" />
 
 **DISCLAIMER:**
 You can brick your box if you mess up the config file and don't generate a valid **checksum**!
